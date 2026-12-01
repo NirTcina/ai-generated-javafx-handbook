@@ -1,0 +1,97 @@
+/* ============================================================
+   TaskFlow 暗色主题：覆盖亮色主题中的关键颜色
+   ============================================================ */
+
+.root {
+    -fx-base: #23282b;
+    -fx-background: #1b1f21;
+    -fx-control-inner-background: #262b2e;
+    -fx-text-background-color: #e0e0e0;
+    -fx-text-fill: #e0e0e0;
+}
+
+.app-root,
+.toolbar,
+.detail-pane,
+.status-bar,
+.stats-pane,
+.table-view,
+.dialog-pane {
+    -fx-background-color: #1b1f21;
+}
+
+.menu-bar {
+    -fx-background-color: #23282b;
+    -fx-border-color: transparent transparent #37474f transparent;
+}
+
+.menu-bar .label,
+.label,
+.table-cell,
+.toolbar .label {
+    -fx-text-fill: #e0e0e0;
+}
+
+.table-row-cell {
+    -fx-background-color: #1b1f21;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #202528;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #2e4a32;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: #ffffff;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #263238;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #a5d6a7;
+}
+
+.table-cell {
+    -fx-border-color: transparent transparent #2f3538 transparent;
+}
+
+.chart-plot-background {
+    -fx-background-color: #202528;
+}
+
+.chart-vertical-grid-lines,
+.chart-horizontal-grid-lines {
+    -fx-stroke: #37474f;
+}
+
+.axis {
+    -fx-tick-label-fill: #b0bec5;
+}
+
+.detail-title,
+.section-title {
+    -fx-text-fill: #a5d6a7;
+}
+
+.muted {
+    -fx-text-fill: #90a4ae;
+}
+
+.text-field, .text-area, .combo-box, .date-picker {
+    -fx-background-color: #262b2e;
+    -fx-text-fill: #e0e0e0;
+    -fx-border-color: #455a64;
+}
+
+.text-field:focused, .text-area:focused, .combo-box:focused, .date-picker:focused {
+    -fx-border-color: #66bb6a;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: #263238;
+}

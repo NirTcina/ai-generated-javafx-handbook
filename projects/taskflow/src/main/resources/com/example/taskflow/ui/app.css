@@ -1,0 +1,197 @@
+/* ============================================================
+   TaskFlow 亮色主题
+   颜色约定：主色 #2e7d32，深色 #1b5e20，危险 #c62828
+   ============================================================ */
+
+.root {
+    /* JavaFX CSS 不支持逗号分隔的字体列表；sans-serif 使用平台默认无衬线字体。 */
+    -fx-font-family: sans-serif;
+    -fx-font-size: 13px;
+    -fx-text-fill: #263238;
+    -fx-background-color: #f5f7f6;
+}
+
+.app-root {
+    -fx-background-color: #f5f7f6;
+}
+
+.menu-bar {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent transparent #e0e0e0 transparent;
+}
+
+.toolbar {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent transparent #e0e0e0 transparent;
+}
+
+.toolbar .label {
+    -fx-text-fill: #455a64;
+}
+
+.primary-button {
+    -fx-background-color: #2e7d32;
+    -fx-text-fill: #ffffff;
+    -fx-background-radius: 4;
+    -fx-padding: 6 14 6 14;
+}
+
+.primary-button:hover {
+    -fx-background-color: #1b5e20;
+}
+
+.danger-button {
+    -fx-text-fill: #c62828;
+}
+
+.table-view {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e0e0e0;
+    -fx-table-cell-border-color: transparent;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #eef5ee;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-size: 36px;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #1b5e20;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-background-color: #ffffff;
+    -fx-cell-size: 40px;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #fbfdfb;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #c8e6c9;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: #1b5e20;
+}
+
+.table-cell {
+    -fx-padding: 0 8 0 8;
+    -fx-border-color: transparent transparent #f0f0f0 transparent;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.priority-low {
+    -fx-text-fill: #607d8b;
+}
+
+.priority-medium {
+    -fx-text-fill: #1565c0;
+}
+
+.priority-high {
+    -fx-text-fill: #ef6c00;
+    -fx-font-weight: bold;
+}
+
+.priority-urgent {
+    -fx-text-fill: #c62828;
+    -fx-font-weight: bold;
+}
+
+.status-todo {
+    -fx-text-fill: #546e7a;
+}
+
+.status-progress {
+    -fx-text-fill: #1565c0;
+}
+
+.status-done {
+    -fx-text-fill: #2e7d32;
+}
+
+.overdue {
+    -fx-text-fill: #c62828;
+}
+
+.detail-pane {
+    -fx-background-color: #ffffff;
+}
+
+.detail-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1b5e20;
+}
+
+.detail-description {
+    -fx-font-size: 13px;
+}
+
+.section-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1b5e20;
+}
+
+.muted {
+    -fx-text-fill: #607d8b;
+    -fx-font-size: 12px;
+}
+
+.status-bar {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e0e0e0 transparent transparent transparent;
+}
+
+.stats-pane {
+    -fx-background-color: #ffffff;
+}
+
+.chart {
+    -fx-background-color: transparent;
+}
+
+.chart-plot-background {
+    -fx-background-color: #fbfdfb;
+}
+
+.default-color0.chart-bar { -fx-bar-fill: #2e7d32; }
+.default-color1.chart-bar { -fx-bar-fill: #66bb6a; }
+.default-color2.chart-bar { -fx-bar-fill: #a5d6a7; }
+
+.default-color0.chart-pie { -fx-pie-color: #2e7d32; }
+.default-color1.chart-pie { -fx-pie-color: #66bb6a; }
+.default-color2.chart-pie { -fx-pie-color: #c8e6c9; }
+
+.error-label {
+    -fx-text-fill: #c62828;
+    -fx-font-size: 12px;
+}
+
+.dialog-pane {
+    -fx-background-color: #ffffff;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: #eef5ee;
+}
+
+.text-field, .text-area, .combo-box, .date-picker {
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+    -fx-border-color: #cfd8dc;
+    -fx-border-width: 1;
+}
+
+.text-field:focused, .text-area:focused, .combo-box:focused, .date-picker:focused {
+    -fx-border-color: #2e7d32;
+}

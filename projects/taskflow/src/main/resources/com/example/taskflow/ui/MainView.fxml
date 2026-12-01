@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckMenuItem?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:id="root"
+            fx:controller="com.example.taskflow.ui.MainController"
+            styleClass="app-root">
+    <top>
+        <VBox>
+            <MenuBar>
+                <Menu text="%menu.file">
+                    <MenuItem text="%menu.file.new" onAction="#handleNewTask" accelerator="Shortcut+N"/>
+                    <MenuItem text="%menu.file.export" onAction="#handleExport" accelerator="Shortcut+E"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="%menu.file.exit" onAction="#handleExit"/>
+                </Menu>
+                <Menu text="%menu.edit">
+                    <MenuItem text="%menu.edit.edit" onAction="#handleEditTask" accelerator="Shortcut+ENTER"/>
+                    <MenuItem text="%menu.edit.delete" onAction="#handleDeleteTask"/>
+                    <MenuItem text="%menu.edit.toggle" onAction="#handleToggleDone"/>
+                </Menu>
+                <Menu text="%menu.view">
+                    <CheckMenuItem fx:id="darkModeItem" text="%menu.view.dark"
+                                   onAction="#handleToggleTheme"/>
+                    <MenuItem text="%menu.view.refresh" onAction="#handleRefresh" accelerator="Shortcut+R"/>
+                </Menu>
+                <Menu text="%menu.help">
+                    <MenuItem text="%menu.help.about" onAction="#handleAbout"/>
+                </Menu>
+            </MenuBar>
+
+            <HBox styleClass="toolbar" spacing="8" alignment="CENTER_LEFT">
+                <padding><Insets top="8" right="12" bottom="8" left="12"/></padding>
+                <Button text="%button.new" onAction="#handleNewTask" styleClass="primary-button"/>
+                <Separator/>
+                <Label text="%label.search"/>
+                <TextField fx:id="searchField" promptText="%prompt.search" prefWidth="240"/>
+                <ComboBox fx:id="statusFilter" prefWidth="120"/>
+                <ComboBox fx:id="priorityFilter" prefWidth="120"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="%button.refresh" onAction="#handleRefresh"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.72" styleClass="main-split">
+            <TabPane tabClosingPolicy="UNAVAILABLE" minWidth="0">
+                <Tab text="%tab.tasks">
+                    <TableView fx:id="taskTable" editable="true">
+                        <columns>
+                            <TableColumn fx:id="doneColumn" text="%column.done"
+                                         prefWidth="56" sortable="false"/>
+                            <TableColumn fx:id="titleColumn" text="%column.title"
+                                         prefWidth="300"/>
+                            <TableColumn fx:id="priorityColumn" text="%column.priority"
+                                         prefWidth="90"/>
+                            <TableColumn fx:id="dueColumn" text="%column.dueDate"
+                                         prefWidth="120"/>
+                            <TableColumn fx:id="statusColumn" text="%column.status"
+                                         prefWidth="100"/>
+                            <TableColumn fx:id="tagsColumn" text="%column.tags"
+                                         prefWidth="160"/>
+                        </columns>
+                    </TableView>
+                </Tab>
+
+                <Tab text="%tab.stats">
+                    <VBox spacing="12" styleClass="stats-pane">
+                        <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+                        <Label text="%stats.title" styleClass="section-title"/>
+                        <PieChart fx:id="statusChart" legendSide="BOTTOM"
+                                  labelsVisible="false" prefHeight="240" VBox.vgrow="ALWAYS"/>
+                        <BarChart fx:id="priorityChart" legendVisible="false"
+                                  prefHeight="240" VBox.vgrow="ALWAYS">
+                            <xAxis><CategoryAxis/></xAxis>
+                            <yAxis><NumberAxis/></yAxis>
+                        </BarChart>
+                    </VBox>
+                </Tab>
+            </TabPane>
+
+            <VBox styleClass="detail-pane" spacing="10" minWidth="260" prefWidth="300">
+                <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+                <Label text="%detail.title" styleClass="section-title"/>
+                <Label fx:id="detailTitle" styleClass="detail-title" wrapText="true"/>
+                <Label fx:id="detailMeta" styleClass="muted" wrapText="true"/>
+                <Separator/>
+                <TextArea fx:id="detailDescription" editable="false" wrapText="true"
+                          VBox.vgrow="ALWAYS" styleClass="detail-description"/>
+                <HBox spacing="8">
+                    <Button fx:id="toggleButton" text="%button.markDone"
+                            onAction="#handleToggleDone" styleClass="primary-button"/>
+                    <Button fx:id="editButton" text="%button.edit" onAction="#handleEditTask"/>
+                    <Button fx:id="deleteButton" text="%button.delete" onAction="#handleDeleteTask"
+                            styleClass="danger-button"/>
+                </HBox>
+            </VBox>
+        </SplitPane>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="10" styleClass="status-bar">
+            <padding><Insets top="6" right="12" bottom="6" left="12"/></padding>
+            <Label fx:id="statusLabel" styleClass="muted"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <ProgressBar fx:id="exportProgress" prefWidth="110"
+                         visible="false" managed="false"/>
+            <Label fx:id="progressLabel" styleClass="muted"/>
+            <ProgressBar fx:id="progressBar" prefWidth="150"/>
+        </HBox>
+    </bottom>
+</BorderPane>

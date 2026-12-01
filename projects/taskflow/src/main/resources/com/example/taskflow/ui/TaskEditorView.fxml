@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.DialogPane?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+
+<DialogPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.taskflow.ui.TaskEditorController"
+            prefWidth="580">
+    <content>
+        <GridPane hgap="12" vgap="10">
+            <padding><Insets top="8" right="8" bottom="8" left="8"/></padding>
+            <columnConstraints>
+                <ColumnConstraints minWidth="84" prefWidth="84"/>
+                <ColumnConstraints hgrow="ALWAYS" minWidth="320"/>
+            </columnConstraints>
+
+            <Label text="%editor.title" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="titleField" promptText="%editor.titlePrompt"
+                       GridPane.rowIndex="0" GridPane.columnIndex="1"
+                       maxWidth="Infinity"/>
+
+            <Label text="%editor.description" GridPane.rowIndex="1" GridPane.columnIndex="0"
+                   GridPane.valignment="TOP"/>
+            <TextArea fx:id="descriptionArea" promptText="%editor.descriptionPrompt"
+                      prefRowCount="4" wrapText="true"
+                      GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="%editor.priority" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="priorityBox" maxWidth="Infinity"
+                      GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <Label text="%editor.dueDate" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <DatePicker fx:id="dueDatePicker" maxWidth="Infinity"
+                        GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+            <Label text="%editor.tags" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+            <TextField fx:id="tagsField" promptText="%editor.tagsPrompt"
+                       GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+            <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"
+                   GridPane.rowIndex="5" GridPane.columnIndex="0" GridPane.columnSpan="2"/>
+        </GridPane>
+    </content>
+</DialogPane>
